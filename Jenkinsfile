@@ -1,6 +1,5 @@
 
 pipeline {
-
     agent any
 
     environment {
@@ -8,46 +7,37 @@ pipeline {
     }
 
     stages {
-
         stage('Checkout') {
             steps {
-                echo 'Downloading CampusConnect source code...'
                 checkout scm
             }
         }
 
         stage('Install Dependencies') {
             steps {
-                echo 'Installing Node.js dependencies...'
-                bat 'npm ci'
+                sh 'npm ci'
             }
         }
 
-        stage('Run Automated Tests') {
+        stage('Run Tests') {
             steps {
-                echo 'Running CampusConnect tests...'
-                bat 'npm test'
+                sh 'npm test'
             }
         }
 
         stage('Build Docker Image') {
             steps {
-                echo 'Building CampusConnect Docker image...'
-                bat 'docker build -t campusconnect:latest .'
+                sh 'docker build -t campusconnect:latest .'
             }
         }
-
     }
 
     post {
-
         success {
-            echo 'SUCCESS: CampusConnect pipeline completed!'
+            echo 'CampusConnect CI/CD Pipeline Successful!'
         }
-
         failure {
-            echo 'FAILED: Please check the Jenkins console output.'
+            echo 'Pipeline failed. Check console output.'
         }
-
     }
 }
